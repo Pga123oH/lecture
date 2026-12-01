@@ -305,3 +305,15 @@ button, a, .chip, .item, .group-head, input { touch-action: manipulation; -webki
 
 .vs.one { grid-template-columns: 1fr; }
 .chk .meta a { font-size: .82rem; }
+
+/* ---------- brand + mode switcher ---------- */
+.brand { margin: 0 0 18px; }
+.brand-name { margin: 0; font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.brand-tags { margin: 2px 0 12px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.modes { display: flex; gap: 0; border-bottom: 2px solid var(--ink); }
+.modes a {
+  flex: 1; text-align: center; min-height: 44px; padding: 10px 6px; font-size: .92rem; font-weight: 600;
+  text-decoration: none; color: var(--ink-2); border-radius: 8px 8px 0 0;
+}
+.modes a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.modes a[aria-disabled="true"] { color: var(--ink-3); opacity: .6; cursor: default; }

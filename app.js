@@ -162,7 +162,7 @@ function setLecture(id, { scroll } = {}) {
   $("#kicker").textContent = L.kicker;
   $("#title").textContent = L.title;
   $("#lede").textContent = L.lede;
-  document.title = `${L.tab} · ${L.title}`;
+  document.title = `${L.tab} · ${L.title} · Anggota Gelap Asisten`;
   document.querySelectorAll("#lectures button").forEach(b => {
     const on = b.dataset.s === L.id;
     b.classList.toggle("on", on);
