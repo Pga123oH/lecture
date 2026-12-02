@@ -317,3 +317,27 @@ button, a, .chip, .item, .group-head, input { touch-action: manipulation; -webki
 }
 .modes a[aria-current="page"] { background: var(--ink); color: var(--paper); }
 .modes a[aria-disabled="true"] { color: var(--ink-3); opacity: .6; cursor: default; }
+
+/* ---------- OSCE pages ---------- */
+.subnav { display: flex; gap: 6px; margin: 0 0 22px; }
+.subnav a {
+  flex: 1; text-align: center; min-height: 44px; padding: 11px 8px; border-radius: 8px;
+  border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); text-decoration: none; font-weight: 600;
+}
+.subnav a[aria-current="page"] { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+.steps { list-style: none; margin: 14px 0 0; padding: 0; }
+.step { border-bottom: 1px solid var(--rule); }
+.step label { display: grid; grid-template-columns: 24px 28px 1fr; gap: 0 10px; padding: 14px 4px; cursor: pointer; }
+.step input { appearance: none; -webkit-appearance: none; margin: 2px 0 0; width: 22px; height: 22px; border: 1.5px solid var(--ink-3); border-radius: 4px; background: var(--card); display: grid; place-content: center; cursor: pointer; }
+.step input::after { content: ""; width: 10px; height: 6px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg) translate(1px,-1px); opacity: 0; }
+.step input:checked { background: var(--st-terlihat); border-color: var(--st-terlihat); }
+.step input:checked::after { opacity: 1; }
+.step input:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.st-n { font-family: var(--serif); color: var(--maroon); font-size: 1.1rem; line-height: 1.5; }
+.st-b b { display: block; font-weight: 650; }
+.st-b > span { display: block; color: var(--ink-2); margin-top: 2px; }
+.step.done .st-b b { color: var(--ink-3); text-decoration: line-through; }
+.pts { margin: 0 0 10px; padding-left: 1.1em; color: var(--ink-2); }
+.pts li { margin: 0 0 6px; }
+.meta a { color: var(--maroon); }
+@media (max-width: 600px) { .step label { grid-template-columns: 24px 22px 1fr; } }
