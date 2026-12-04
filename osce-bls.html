@@ -2,140 +2,179 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>OSCE BLS · Anggota Gelap Asisten</title>
   <meta name="description" content="Catatan OSCE Basic Life Support (BLS).">
-  <meta name="theme-color" content="#f5f0e6">
+  <meta name="theme-color" content="#f7f4ee">
+  <script>
+    // Pasang tema sebelum halaman digambar supaya tidak berkedip.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("tentamen-theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%237d2a2a%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Georgia%22 font-size=%2218%22 fill=%22%23f5f0e6%22 text-anchor=%22middle%22%3EL%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="masthead">
     <div class="wrap">
-      <div class="brand">
-        <p class="brand-name">Catatan Anggota Gelap Asisten</p>
-        <p class="brand-tags">Mahasiswa · Dokter · Anatomi</p>
-        <nav class="modes" aria-label="Jenis catatan">
-          <a href="./" data-mode="kuliah">Kuliah</a>
-          <a href="../tentamen/" data-mode="anatomi">Anatomi</a>
-          <a href="osce-bls.html" data-mode="osce" aria-current="page">OSCE</a>
-        </nav>
+      <div class="topbar">
+        <div class="brand">
+          <p class="brand-name">Catatan Anggota Gelap Asisten</p>
+          <p class="brand-tags">Mahasiswa · Dokter · Anatomi</p>
+        </div>
+      <button type="button" id="theme" class="theme" aria-pressed="false" aria-label="Mode gelap">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+        <span class="theme-label">Gelap</span>
+      </button>
       </div>
+      <nav class="modes" aria-label="Jenis catatan">
+        <a href="./" data-mode="kuliah">Kuliah</a>
+        <a href="../tentamen/" data-mode="anatomi">Anatomi</a>
+        <a href="osce-bls.html" data-mode="osce" aria-current="page">OSCE</a>
+      </nav>
       <nav class="subnav" aria-label="Stasiun OSCE"><a href="osce-bls.html" aria-current="page">BLS</a><a href="osce-ekg.html">EKG</a></nav>
       <p class="kicker">OSCE · Stasiun BLS</p>
       <h1>Basic Life Support (BLS)</h1>
       <p class="lede">Alur BLS dewasa untuk stasiun OSCE, dari cek respons sampai posisi pemulihan, plus tips dari asisten yang menjelaskan.</p>
-      <p class="caveat"><strong>Bukan materi resmi.</strong> Dirangkum dari transkrip rekaman sesi latihan asisten. Banyak kata salah dengar (mis. “short for help” = shout for help, “briefing” = breathing, “AD” = AED). Obrolan di luar materi sudah dibuang. Waktu (mis. <span class="mono">00:05</span>) = awal blok rekaman. Untuk penilaian, ikuti checklist fakultas.</p>
+      <details class="caveat">
+        <summary><strong>Bukan materi resmi</strong><span>Baca dulu</span></summary>
+        <p>Dirangkum dari transkrip rekaman sesi latihan asisten. Banyak kata salah dengar (mis. “short for help” = shout for help, “briefing” = breathing, “AD” = AED). Obrolan di luar materi sudah dibuang. Waktu (mis. <span class="mono">00:05</span>) = awal blok rekaman. Untuk penilaian, ikuti checklist fakultas.</p>
+      </details>
     </div>
   </header>
 
-  <nav class="toc" aria-label="Daftar isi">
-    <div class="wrap toc-inner">
-      <a href="#alur">Alur</a><a href="#teknik">Teknik</a><a href="#tips">Tips asisten</a><a href="#cek">Perlu dicek</a>
-    </div>
-  </nav>
+  <div class="wrap shell" id="shell">
+    <nav class="toc" aria-label="Bagian catatan">
+      <a href="#alur">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>
+        <span class="long">Alur langkah</span><span class="short">Alur</span><span class="n" data-count="alur"></span>
+      </a>
+      <a href="#teknik">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+        <span class="long">Teknik</span><span class="short">Teknik</span><span class="n" data-count="teknik"></span>
+      </a>
+      <a href="#tips">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="long">Tips asisten</span><span class="short">Tips</span><span class="n" data-count="tips"></span>
+      </a>
+      <a href="#cek">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        <span class="long">Perlu dicek</span><span class="short">Cek</span><span class="n" data-count="cek"></span>
+      </a>
+    </nav>
 
-  <main class="wrap">
-    <section class="sec" id="alur">
-      <div class="sec-head"><span class="num">1</span><div><h2>Alur langkah</h2>
-        <p class="sec-lede">Urutan yang diajarkan asisten. Centang saat latihan; centang tersimpan hanya di peramban ini.</p></div></div>
-      <div class="progress"><div class="bar"><span id="bar-fill"></span></div><p class="small" id="progress-text"></p></div>
-      <ol class="steps">
-        <li class="step"><label><input type="checkbox" data-i="0"><span class="st-n">1</span>
-          <span class="st-b"><b>Perkenalkan diri dan pastikan lokasi aman</b><span>Sebutkan nama, lalu narasikan bahwa situasi aman. Nama pasien biasanya tidak diberikan; karang sendiri (mis. Pak Budi).</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="1"><span class="st-n">2</span>
-          <span class="st-b"><b>Cek respons</b><span>Panggil dan tepuk pasien: “Pak, Pak, bisa dengar saya?”</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="2"><span class="st-n">3</span>
-          <span class="st-b"><b>Minta tolong (umum)</b><span>Narasikan keras: ada orang tidak sadar, adakah yang bisa membantu? Cukup umum, rinciannya di langkah 5.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="3"><span class="st-n">4</span>
-          <span class="st-b"><b>Cek napas dan nadi bersamaan</b><span>Dekatkan telinga ke hidung dan mulut pasien, raba arteri karotis, dan lihat dada mengembang.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="4"><span class="st-n">5</span>
-          <span class="st-b"><b>Minta tolong (spesifik): tunjuk dua orang</b><span>Orang pertama (sebut cirinya, mis. baju hijau): telepon 118, sebut identitas pasien (laki-laki ±50 tahun), lokasi, dan kondisi tidak sadar. Orang kedua (mis. baju hitam): ambil AED.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="5"><span class="st-n">6</span>
-          <span class="st-b"><b>Buka baju dada dengan izin</b><span>“Permisi, Pak, saya izin buka bajunya.” Tetap izin walau pasien tidak sadar.</span><div class="meta"><span class="mono">00:05</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="6"><span class="st-n">7</span>
-          <span class="st-b"><b>Kompresi dada 30 kali</b><span>Teknik di kartu “Kompresi” di bawah.</span><div class="meta"><span class="mono">00:05</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="7"><span class="st-n">8</span>
-          <span class="st-b"><b>Cek jalan napas: ada cedera atau tidak?</b><span>Tanya penguji apakah ada tanda cedera (leher/servikal). Ada: jaw thrust. Tidak ada: head tilt chin lift.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="8"><span class="st-n">9</span>
-          <span class="st-b"><b>Cek sumbatan</b><span>Tanya penguji: ada obstruksi? Padat: finger sweep (narasikan dua jari mengait isi mulut). Cair tanpa cedera: miringkan kepala untuk mengalirkan. Cair dengan cedera: serap dengan tisu atau kain.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="9"><span class="st-n">10</span>
-          <span class="st-b"><b>Napas bantuan 2 kali</b><span>Mouth-to-mouth atau mouth-to-mask/BVM (latih keduanya, penguji tidak diketahui). Dada harus terlihat mengembang pada kedua napas.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="10"><span class="st-n">11</span>
-          <span class="st-b"><b>Ulangi 30:2 sebanyak 5 siklus</b><span>Jangan menilai ulang tiap siklus. Penguji bisa kesal bila terus ditanya.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="11"><span class="st-n">12</span>
-          <span class="st-b"><b>Nilai ulang: lihat, dengar, raba</b><span>Tanya penguji: nadi dan napas sudah kembali? Belum: tanya apakah AED sudah datang; belum datang, lanjut kompresi.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="12"><span class="st-n">13</span>
-          <span class="st-b"><b>Pasang AED bila sudah datang</b><span>Teknik di kartu “AED”. Setelah shock, langsung lanjut kompresi.</span><div class="meta"><span class="mono">00:15</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="13"><span class="st-n">14</span>
-          <span class="st-b"><b>Nadi dan napas kembali: posisi pemulihan</b><span>Teknik di kartu “Posisi pemulihan”. Biarkan sampai bantuan datang.</span><div class="meta"><span class="mono">00:20</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="14"><span class="st-n">15</span>
-          <span class="st-b"><b>Tanya bantuan, narasikan pemantauan</b><span>Tanya apakah bantuan sudah datang. Bila belum: “Saya pastikan bantuan sedang dalam perjalanan dan memantau kondisi pasien tiap dua menit.” Menurut asisten ini butir checklist yang berdiri sendiri.</span><div class="meta"><span class="mono">00:20</span></div></span></label></li>
-      </ol>
-    </section>
+    <main>
+      <section class="sec" id="alur">
+        <div class="sec-head"><h2>Alur langkah</h2>
+          <p class="sec-lede">Urutan yang diajarkan asisten. Centang saat latihan; centang tersimpan hanya di peramban ini.</p></div>
+        <div class="progress"><div class="bar"><span id="bar-fill"></span></div><p id="progress-text"></p></div>
+        <ol class="steps">
+          <li class="step"><label><input type="checkbox" data-i="0"><span class="st-n">1</span>
+            <span class="st-b"><b>Perkenalkan diri dan pastikan lokasi aman</b><span>Sebutkan nama, lalu narasikan bahwa situasi aman. Nama pasien biasanya tidak diberikan; karang sendiri (mis. Pak Budi).</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="1"><span class="st-n">2</span>
+            <span class="st-b"><b>Cek respons</b><span>Panggil dan tepuk pasien: “Pak, Pak, bisa dengar saya?”</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="2"><span class="st-n">3</span>
+            <span class="st-b"><b>Minta tolong (umum)</b><span>Narasikan keras: ada orang tidak sadar, adakah yang bisa membantu? Cukup umum, rinciannya di langkah 5.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="3"><span class="st-n">4</span>
+            <span class="st-b"><b>Cek napas dan nadi bersamaan</b><span>Dekatkan telinga ke hidung dan mulut pasien, raba arteri karotis, dan lihat dada mengembang.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="4"><span class="st-n">5</span>
+            <span class="st-b"><b>Minta tolong (spesifik): tunjuk dua orang</b><span>Orang pertama (sebut cirinya, mis. baju hijau): telepon 118, sebut identitas pasien (laki-laki ±50 tahun), lokasi, dan kondisi tidak sadar. Orang kedua (mis. baju hitam): ambil AED.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="5"><span class="st-n">6</span>
+            <span class="st-b"><b>Buka baju dada dengan izin</b><span>“Permisi, Pak, saya izin buka bajunya.” Tetap izin walau pasien tidak sadar.</span><div class="meta"><span class="mono">00:05</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="6"><span class="st-n">7</span>
+            <span class="st-b"><b>Kompresi dada 30 kali</b><span>Teknik di kartu “Kompresi” di bawah.</span><div class="meta"><span class="mono">00:05</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="7"><span class="st-n">8</span>
+            <span class="st-b"><b>Cek jalan napas: ada cedera atau tidak?</b><span>Tanya penguji apakah ada tanda cedera (leher/servikal). Ada: jaw thrust. Tidak ada: head tilt chin lift.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="8"><span class="st-n">9</span>
+            <span class="st-b"><b>Cek sumbatan</b><span>Tanya penguji: ada obstruksi? Padat: finger sweep (narasikan dua jari mengait isi mulut). Cair tanpa cedera: miringkan kepala untuk mengalirkan. Cair dengan cedera: serap dengan tisu atau kain.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="9"><span class="st-n">10</span>
+            <span class="st-b"><b>Napas bantuan 2 kali</b><span>Mouth-to-mouth atau mouth-to-mask/BVM (latih keduanya, penguji tidak diketahui). Dada harus terlihat mengembang pada kedua napas.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="10"><span class="st-n">11</span>
+            <span class="st-b"><b>Ulangi 30:2 sebanyak 5 siklus</b><span>Jangan menilai ulang tiap siklus. Penguji bisa kesal bila terus ditanya.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="11"><span class="st-n">12</span>
+            <span class="st-b"><b>Nilai ulang: lihat, dengar, raba</b><span>Tanya penguji: nadi dan napas sudah kembali? Belum: tanya apakah AED sudah datang; belum datang, lanjut kompresi.</span><div class="meta"><span class="mono">00:00</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="12"><span class="st-n">13</span>
+            <span class="st-b"><b>Pasang AED bila sudah datang</b><span>Teknik di kartu “AED”. Setelah shock, langsung lanjut kompresi.</span><div class="meta"><span class="mono">00:15</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="13"><span class="st-n">14</span>
+            <span class="st-b"><b>Nadi dan napas kembali: posisi pemulihan</b><span>Teknik di kartu “Posisi pemulihan”. Biarkan sampai bantuan datang.</span><div class="meta"><span class="mono">00:20</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="14"><span class="st-n">15</span>
+            <span class="st-b"><b>Tanya bantuan, narasikan pemantauan</b><span>Tanya apakah bantuan sudah datang. Bila belum: “Saya pastikan bantuan sedang dalam perjalanan dan memantau kondisi pasien tiap dua menit.” Menurut asisten ini butir checklist yang berdiri sendiri.</span><div class="meta"><span class="mono">00:20</span></div></span></label></li>
+        </ol>
+      </section>
 
-    <section class="sec" id="teknik">
-      <div class="sec-head"><span class="num">2</span><div><h2>Teknik</h2>
-        <p class="sec-lede">Rincian tiap bagian.</p></div></div>
-      <div class="clinic">
-        <article class="clin"><h3>Kompresi</h3><ul class="pts"><li>Posisi: di samping pasien, bertumpu pada lutut, badan tegak lurus di atas dada. Sisi kanan atau kiri bebas karena ini gawat darurat.</li><li>Tangan: setengah bawah sternum, jari saling mengait (interlocking). Tangan dominan tidak lagi wajib di bawah; pilih yang nyaman.</li><li>Teknik: lengan lurus, jatuhkan berat badan, jangan mendorong dengan otot (cepat capek, tangan kesemutan).</li><li>Kedalaman 5–6 cm. Kurang dalam, jantung tidak memompa; terlalu dalam, risiko fraktur naik. Fraktur bisa diterima demi menyelamatkan pasien.</li><li>Kecepatan 100–120 per menit. Terlalu cepat membuat recoil tidak sempurna, jantung belum terisi, sehingga pompa berikutnya tidak efektif.</li><li>Recoil sempurna dan minim interupsi. Kompresi tidak boleh berhenti kecuali saat napas bantuan atau analisis AED.</li></ul><div class="meta"><span class="mono">00:05</span></div></article>
-        <article class="clin"><h3>Membuka jalan napas</h3><ul class="pts"><li>Head tilt chin lift: satu tangan di dahi, satu di dagu, dagu diangkat sampai jalan napas lurus. Bila tidak lurus, udara tidak masuk dan dada tidak mengembang.</li><li>Jaw thrust: untuk pasien dengan tanda cedera. Kepala tidak digerakkan, rahang bawah didorong ke depan.</li></ul><div class="meta"><span class="mono">00:10</span></div></article>
-        <article class="clin"><h3>Mouth-to-mouth</h3><ul class="pts"><li>Mulut penolong menutup rapat mulut pasien, hidung dijepit supaya tidak bocor.</li><li>Beri 2 napas, perhatikan dada mengembang. Terdengar udara keluar lagi berarti sudah masuk.</li></ul><div class="meta"><span class="mono">00:10</span></div></article>
-        <article class="clin"><h3>Mouth-to-mask / BVM</h3><ul class="pts"><li>Pilih ukuran masker dewasa; ukuran anak membuat udara bocor.</li><li>Pegangan C-E: jari tengah, manis, dan kelingking menelusuri mandibula (E), jempol dan telunjuk di masker (C). Masker rapat di dagu dan hidung.</li><li>Bisa dari samping atau dari atas kepala. Dari atas, satu tangan memegang masker dan mandibula, tangan lain memompa.</li><li>Walau BVM ada di ruangan, tanya penguji dulu apakah boleh dipakai; jangan langsung diambil.</li><li>Penolong kompresi dan penolong napas idealnya orang berbeda, jadi BVM biasanya butuh penolong kedua.</li></ul><div class="meta"><span class="mono">00:15</span></div></article>
-        <article class="clin"><h3>AED</h3><ul class="pts"><li>Tempel dua pad: satu di sternum (dada kanan atas), satu di apeks (dada kiri bawah), mirip penempatan EKG.</li><li>Nyalakan dan ikuti instruksi alat. Selama alat menganalisis, ia membaca listrik jantung.</li><li>Sebelum shock, pastikan semua orang tidak menyentuh pasien (clear), baru tekan shock.</li><li>Irama yang boleh di-shock: VF dan VT tanpa nadi. Asistol dan PEA tidak boleh di-shock.</li><li>Setelah shock, lanjut kompresi tanpa menunda.</li><li>Di OSCE AED jarang diberikan; kalau ada, ikuti arahan penguji.</li></ul><div class="meta"><span class="mono">00:15</span></div></article>
-        <article class="clin"><h3>Posisi pemulihan</h3><ul class="pts"><li>Angkat lengan pasien yang dekat denganmu ke atas, lurus 90°.</li><li>Lipat lengan satunya dan taruh di bawah pipi.</li><li>Tekuk kaki lalu miringkan badan pasien ke arahmu.</li><li>Tahan posisi ini sampai bantuan datang. Penguji kadang meminta kamu mempraktikkan, bukan hanya menyebut.</li></ul><div class="meta"><span class="mono">00:20</span></div></article>
-      </div>
-    </section>
+      <section class="sec" id="teknik" hidden>
+        <div class="sec-head"><h2>Teknik</h2>
+          <p class="sec-lede">Rincian tiap bagian.</p></div>
+        <div class="clinic">
+          <article class="clin"><h3>Kompresi</h3><ul class="pts"><li>Posisi: di samping pasien, bertumpu pada lutut, badan tegak lurus di atas dada. Sisi kanan atau kiri bebas karena ini gawat darurat.</li><li>Tangan: setengah bawah sternum, jari saling mengait (interlocking). Tangan dominan tidak lagi wajib di bawah; pilih yang nyaman.</li><li>Teknik: lengan lurus, jatuhkan berat badan, jangan mendorong dengan otot (cepat capek, tangan kesemutan).</li><li>Kedalaman 5–6 cm. Kurang dalam, jantung tidak memompa; terlalu dalam, risiko fraktur naik. Fraktur bisa diterima demi menyelamatkan pasien.</li><li>Kecepatan 100–120 per menit. Terlalu cepat membuat recoil tidak sempurna, jantung belum terisi, sehingga pompa berikutnya tidak efektif.</li><li>Recoil sempurna dan minim interupsi. Kompresi tidak boleh berhenti kecuali saat napas bantuan atau analisis AED.</li></ul><div class="meta"><span class="mono">00:05</span></div></article>
+          <article class="clin"><h3>Membuka jalan napas</h3><ul class="pts"><li>Head tilt chin lift: satu tangan di dahi, satu di dagu, dagu diangkat sampai jalan napas lurus. Bila tidak lurus, udara tidak masuk dan dada tidak mengembang.</li><li>Jaw thrust: untuk pasien dengan tanda cedera. Kepala tidak digerakkan, rahang bawah didorong ke depan.</li></ul><div class="meta"><span class="mono">00:10</span></div></article>
+          <article class="clin"><h3>Mouth-to-mouth</h3><ul class="pts"><li>Mulut penolong menutup rapat mulut pasien, hidung dijepit supaya tidak bocor.</li><li>Beri 2 napas, perhatikan dada mengembang. Terdengar udara keluar lagi berarti sudah masuk.</li></ul><div class="meta"><span class="mono">00:10</span></div></article>
+          <article class="clin"><h3>Mouth-to-mask / BVM</h3><ul class="pts"><li>Pilih ukuran masker dewasa; ukuran anak membuat udara bocor.</li><li>Pegangan C-E: jari tengah, manis, dan kelingking menelusuri mandibula (E), jempol dan telunjuk di masker (C). Masker rapat di dagu dan hidung.</li><li>Bisa dari samping atau dari atas kepala. Dari atas, satu tangan memegang masker dan mandibula, tangan lain memompa.</li><li>Walau BVM ada di ruangan, tanya penguji dulu apakah boleh dipakai; jangan langsung diambil.</li><li>Penolong kompresi dan penolong napas idealnya orang berbeda, jadi BVM biasanya butuh penolong kedua.</li></ul><div class="meta"><span class="mono">00:15</span></div></article>
+          <article class="clin"><h3>AED</h3><ul class="pts"><li>Tempel dua pad: satu di sternum (dada kanan atas), satu di apeks (dada kiri bawah), mirip penempatan EKG.</li><li>Nyalakan dan ikuti instruksi alat. Selama alat menganalisis, ia membaca listrik jantung.</li><li>Sebelum shock, pastikan semua orang tidak menyentuh pasien (clear), baru tekan shock.</li><li>Irama yang boleh di-shock: VF dan VT tanpa nadi. Asistol dan PEA tidak boleh di-shock.</li><li>Setelah shock, lanjut kompresi tanpa menunda.</li><li>Di OSCE AED jarang diberikan; kalau ada, ikuti arahan penguji.</li></ul><div class="meta"><span class="mono">00:15</span></div></article>
+          <article class="clin"><h3>Posisi pemulihan</h3><ul class="pts"><li>Angkat lengan pasien yang dekat denganmu ke atas, lurus 90°.</li><li>Lipat lengan satunya dan taruh di bawah pipi.</li><li>Tekuk kaki lalu miringkan badan pasien ke arahmu.</li><li>Tahan posisi ini sampai bantuan datang. Penguji kadang meminta kamu mempraktikkan, bukan hanya menyebut.</li></ul><div class="meta"><span class="mono">00:20</span></div></article>
+        </div>
+      </section>
 
-    <section class="sec" id="tips">
-      <div class="sec-head"><span class="num">3</span><div><h2>Tips dari asisten</h2>
-        <p class="sec-lede">Dari rekaman; bukan bagian checklist resmi.</p></div></div>
-      <div class="clinic">
-        <article class="clin"><h3>Tanya di awal, bukan tiap siklus</h3><p>Tanyakan di muka hal seperti BVM atau alat lain. Jangan menanyakan nadi/napas tiap siklus; tunggu 5 siklus.</p><div class="meta"><span class="mono">00:05</span></div></article>
-        <article class="clin"><h3>Latih semuanya</h3><p>Penguji berbeda-beda: latih mouth-to-mouth dan mouth-to-mask, serta praktik langsung agar hafal dan tidak panik. Dalam stres, gerakan harus keluar otomatis.</p><div class="meta"><span class="mono">00:10</span></div></article>
-        <article class="clin"><h3>Waktu cukup</h3><p>Sepuluh menit lebih dari cukup untuk semua langkah.</p><div class="meta"><span class="mono">00:15</span></div></article>
-        <article class="clin"><h3>Tanya bila bingung</h3><p>Hal yang tidak bisa dilakukan di manekin (mis. finger sweep) cukup dinarasikan: dua jari (telunjuk dan tengah) mengait sumbatan.</p><div class="meta"><span class="mono">00:15</span></div></article>
-        <article class="clin"><h3>Setelah selesai</h3><p>Penguji bisa bertanya, “Ada yang kurang?”. Sebutkan dengan jujur; sebagian penguji memasukkannya ke nilai dan bisa menaikkan.</p><div class="meta"><span class="mono">00:35</span></div></article>
-        <article class="clin"><h3>Tetap profesional</h3><p>Pasien manekin tetap diperlakukan sebagai pasien. Tertawa saat OSCE bisa ditanyai penguji; poker face.</p><div class="meta"><span class="mono">00:35</span></div></article>
-        <article class="clin"><h3>Kesalahan yang pernah terjadi</h3><p>Salah hitungan kompresi dan napas (tidak 30:2), serta teknik kompresi salah.</p><div class="meta"><span class="mono">01:40</span></div></article>
-        <article class="clin"><h3>Peluang nilai tinggi</h3><p>Stasiun prosedural seperti BLS relatif mudah mendapat 100 bila prosedurnya benar.</p><div class="meta"><span class="mono">00:40</span></div></article>
-        <article class="clin"><h3>Lagu untuk tempo</h3><p>Bebas. Asisten merasa lagu mengganggu hitungan 30, jadi pilih cara yang nyaman.</p><div class="meta"><span class="mono">00:25</span></div></article>
-      </div>
-    </section>
+      <section class="sec" id="tips" hidden>
+        <div class="sec-head"><h2>Tips dari asisten</h2>
+          <p class="sec-lede">Dari rekaman; bukan bagian checklist resmi.</p></div>
+        <div class="clinic">
+          <article class="clin"><h3>Tanya di awal, bukan tiap siklus</h3><p>Tanyakan di muka hal seperti BVM atau alat lain. Jangan menanyakan nadi/napas tiap siklus; tunggu 5 siklus.</p><div class="meta"><span class="mono">00:05</span></div></article>
+          <article class="clin"><h3>Latih semuanya</h3><p>Penguji berbeda-beda: latih mouth-to-mouth dan mouth-to-mask, serta praktik langsung agar hafal dan tidak panik. Dalam stres, gerakan harus keluar otomatis.</p><div class="meta"><span class="mono">00:10</span></div></article>
+          <article class="clin"><h3>Waktu cukup</h3><p>Sepuluh menit lebih dari cukup untuk semua langkah.</p><div class="meta"><span class="mono">00:15</span></div></article>
+          <article class="clin"><h3>Tanya bila bingung</h3><p>Hal yang tidak bisa dilakukan di manekin (mis. finger sweep) cukup dinarasikan: dua jari (telunjuk dan tengah) mengait sumbatan.</p><div class="meta"><span class="mono">00:15</span></div></article>
+          <article class="clin"><h3>Setelah selesai</h3><p>Penguji bisa bertanya, “Ada yang kurang?”. Sebutkan dengan jujur; sebagian penguji memasukkannya ke nilai dan bisa menaikkan.</p><div class="meta"><span class="mono">00:35</span></div></article>
+          <article class="clin"><h3>Tetap profesional</h3><p>Pasien manekin tetap diperlakukan sebagai pasien. Tertawa saat OSCE bisa ditanyai penguji; poker face.</p><div class="meta"><span class="mono">00:35</span></div></article>
+          <article class="clin"><h3>Kesalahan yang pernah terjadi</h3><p>Salah hitungan kompresi dan napas (tidak 30:2), serta teknik kompresi salah.</p><div class="meta"><span class="mono">01:40</span></div></article>
+          <article class="clin"><h3>Peluang nilai tinggi</h3><p>Stasiun prosedural seperti BLS relatif mudah mendapat 100 bila prosedurnya benar.</p><div class="meta"><span class="mono">00:40</span></div></article>
+          <article class="clin"><h3>Lagu untuk tempo</h3><p>Bebas. Asisten merasa lagu mengganggu hitungan 30, jadi pilih cara yang nyaman.</p><div class="meta"><span class="mono">00:25</span></div></article>
+        </div>
+      </section>
 
-    <section class="sec" id="cek">
-      <div class="sec-head"><span class="num">4</span><div><h2>Perlu dicek</h2>
-        <p class="sec-lede">Ucapan di rekaman yang berbeda dari panduan, atau kemungkinan salah dengar.</p></div></div>
-      <div class="checks">
-        <article class="chk"><h3>Lama napas bantuan</h3>
-          <div class="vs"><div><b>Di rekaman</b>Napas bantuan “sekitar 5–6 detik per napas”, dua kali.</div><div class="ppt"><b>Rujukan</b>ERC 2025 menekankan memberi udara secukupnya sampai dada mulai naik, tanpa ventilasi berlebihan. AHA umumnya ~1 detik per napas. Angka 5–6 detik kemungkinan salah dengar atau maksudnya total jeda untuk 2 napas.</div></div>
-          <p class="advice">Pakai standar skills lab fakultasmu.</p><div class="meta"><span class="mono">00:00</span><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines" target="_blank" rel="noopener">ERC 2025, BLS dewasa</a></div></article>
-        <article class="chk"><h3>VT yang boleh di-shock</h3>
-          <div class="vs"><div><b>Di rekaman</b>VT dan VF boleh di-shock.</div><div class="ppt"><b>Rujukan</b>Yang di-shock adalah VT tanpa nadi (pulseless VT).</div></div>
-          <p class="advice">Sebut lengkap: VF dan pVT.</p><div class="meta"><span class="mono">00:20</span><a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support" target="_blank" rel="noopener">AHA 2025, Part 7 BLS</a></div></article>
-        <article class="chk"><h3>Pad AED tidak boleh terbalik</h3>
-          <div class="vs"><div><b>Di rekaman</b>Bila pad terbalik, alat tidak membaca irama dan shock tidak berguna.</div><div class="ppt"><b>Rujukan</b>Panduan AHA 2025 menyebut posisi pad di dada kanan atas (di bawah klavikula) dan dada kiri lateral (midaksilaris). Klaim “tidak akan terbaca” tidak terverifikasi.</div></div>
-          <p class="advice">Tempel sesuai lokasi dan ikuti instruksi penguji.</p><div class="meta"><span class="mono">00:15</span><a href="https://cpr.heartandstroke.ca/resource/Guidelines2025InterimBLSProviderManualEN" target="_blank" rel="noopener">AHA 2025: penempatan pad</a></div></article>
-        <article class="chk"><h3>Jaw thrust bisa melepas TMJ</h3>
-          <div class="vs"><div><b>Di rekaman</b>Jaw thrust disebut bisa melepas sendi rahang.</div><div class="ppt"><b>Rujukan</b>Tidak ada di panduan yang saya temukan.</div></div>
-          <p class="advice">Jangan dijadikan alasan menghindari jaw thrust pada pasien dengan tanda cedera.</p><div class="meta"><span class="mono">00:15</span></div></article>
-        <article class="chk"><h3>Nomor telepon</h3>
-          <div class="vs"><div><b>Di rekaman</b>Telepon 118.</div><div class="ppt"><b>Rujukan</b>Sebutan nomor ambulans bisa berbeda antar daerah atau skenario.</div></div>
-          <p class="advice">Ikuti skenario atau tanya penguji.</p><div class="meta"><span class="mono">00:00</span></div></article>
-        <article class="chk"><h3>Kecepatan dan kedalaman</h3>
-          <div class="vs"><div><b>Di rekaman</b>100–120/menit, 5–6 cm.</div><div class="ppt"><b>Rujukan</b>Sama dengan ERC 2025 (AHA: minimal 5 cm).</div></div>
-          <p class="advice">Sudah sesuai.</p><div class="meta"><span class="mono">00:05</span><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines" target="_blank" rel="noopener">ERC 2025, BLS dewasa</a></div></article>
-      </div>
-      <p class="note">Bagian akhir rekaman berisi obrolan di luar materi (pengalaman asisten, OSN, dsb.) dan tidak dimasukkan. Penjelasan tentang pad AED yang jatuh, APD/handscoon, dan “clear” sebelum shock terdengar putus-putus; saya hanya menulis bagian yang masuk akal secara klinis.</p>
-    </section>
+      <section class="sec" id="cek" hidden>
+        <div class="sec-head"><h2>Perlu dicek</h2>
+          <p class="sec-lede">Ucapan di rekaman yang berbeda dari panduan, atau kemungkinan salah dengar.</p></div>
+        <div class="checks">
+          <article class="chk"><h3>Lama napas bantuan</h3>
+            <div class="vs"><div><b>Di rekaman</b>Napas bantuan “sekitar 5–6 detik per napas”, dua kali.</div><div class="ppt"><b>Rujukan</b>ERC 2025 menekankan memberi udara secukupnya sampai dada mulai naik, tanpa ventilasi berlebihan. AHA umumnya ~1 detik per napas. Angka 5–6 detik kemungkinan salah dengar atau maksudnya total jeda untuk 2 napas.</div></div>
+            <p class="advice">Pakai standar skills lab fakultasmu.</p><div class="meta"><span class="mono">00:00</span><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines" target="_blank" rel="noopener">ERC 2025, BLS dewasa</a></div></article>
+          <article class="chk"><h3>VT yang boleh di-shock</h3>
+            <div class="vs"><div><b>Di rekaman</b>VT dan VF boleh di-shock.</div><div class="ppt"><b>Rujukan</b>Yang di-shock adalah VT tanpa nadi (pulseless VT).</div></div>
+            <p class="advice">Sebut lengkap: VF dan pVT.</p><div class="meta"><span class="mono">00:20</span><a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support" target="_blank" rel="noopener">AHA 2025, Part 7 BLS</a></div></article>
+          <article class="chk"><h3>Pad AED tidak boleh terbalik</h3>
+            <div class="vs"><div><b>Di rekaman</b>Bila pad terbalik, alat tidak membaca irama dan shock tidak berguna.</div><div class="ppt"><b>Rujukan</b>Panduan AHA 2025 menyebut posisi pad di dada kanan atas (di bawah klavikula) dan dada kiri lateral (midaksilaris). Klaim “tidak akan terbaca” tidak terverifikasi.</div></div>
+            <p class="advice">Tempel sesuai lokasi dan ikuti instruksi penguji.</p><div class="meta"><span class="mono">00:15</span><a href="https://cpr.heartandstroke.ca/resource/Guidelines2025InterimBLSProviderManualEN" target="_blank" rel="noopener">AHA 2025: penempatan pad</a></div></article>
+          <article class="chk"><h3>Jaw thrust bisa melepas TMJ</h3>
+            <div class="vs"><div><b>Di rekaman</b>Jaw thrust disebut bisa melepas sendi rahang.</div><div class="ppt"><b>Rujukan</b>Tidak ada di panduan yang saya temukan.</div></div>
+            <p class="advice">Jangan dijadikan alasan menghindari jaw thrust pada pasien dengan tanda cedera.</p><div class="meta"><span class="mono">00:15</span></div></article>
+          <article class="chk"><h3>Nomor telepon</h3>
+            <div class="vs"><div><b>Di rekaman</b>Telepon 118.</div><div class="ppt"><b>Rujukan</b>Sebutan nomor ambulans bisa berbeda antar daerah atau skenario.</div></div>
+            <p class="advice">Ikuti skenario atau tanya penguji.</p><div class="meta"><span class="mono">00:00</span></div></article>
+          <article class="chk"><h3>Kecepatan dan kedalaman</h3>
+            <div class="vs"><div><b>Di rekaman</b>100–120/menit, 5–6 cm.</div><div class="ppt"><b>Rujukan</b>Sama dengan ERC 2025 (AHA: minimal 5 cm).</div></div>
+            <p class="advice">Sudah sesuai.</p><div class="meta"><span class="mono">00:05</span><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines" target="_blank" rel="noopener">ERC 2025, BLS dewasa</a></div></article>
+        </div>
+        <p class="note">Bagian akhir rekaman berisi obrolan di luar materi (pengalaman asisten, OSN, dsb.) dan tidak dimasukkan. Penjelasan tentang pad AED yang jatuh, APD/handscoon, dan “clear” sebelum shock terdengar putus-putus; saya hanya menulis bagian yang masuk akal secara klinis.</p>
+      </section>
+    </main>
+  </div>
 
-    <footer class="foot">
+  <footer class="foot">
+    <div class="wrap">
       <p>Rujukan: <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support" target="_blank" rel="noopener">AHA 2025 Part 7</a>, <a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines" target="_blank" rel="noopener">ERC 2025 BLS dewasa</a>.</p>
       <p>Ikuti selalu modul dan checklist skills lab fakultas.</p>
-    </footer>
-  </main>
+    </div>
+  </footer>
 
-  <button type="button" class="to-top" id="to-top" aria-label="Kembali ke atas">↑</button>
+  <button type="button" id="to-top" class="to-top" aria-label="Kembali ke atas">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg>
+  </button>
+  <script src="ui.js"></script>
   <script src="osce.js"></script>
 </body>
 </html>

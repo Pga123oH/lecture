@@ -2,132 +2,171 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>OSCE EKG · Anggota Gelap Asisten</title>
   <meta name="description" content="Catatan OSCE Elektrokardiogram (EKG).">
-  <meta name="theme-color" content="#f5f0e6">
+  <meta name="theme-color" content="#f7f4ee">
+  <script>
+    // Pasang tema sebelum halaman digambar supaya tidak berkedip.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("tentamen-theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%237d2a2a%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Georgia%22 font-size=%2218%22 fill=%22%23f5f0e6%22 text-anchor=%22middle%22%3EL%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="masthead">
     <div class="wrap">
-      <div class="brand">
-        <p class="brand-name">Catatan Anggota Gelap Asisten</p>
-        <p class="brand-tags">Mahasiswa · Dokter · Anatomi</p>
-        <nav class="modes" aria-label="Jenis catatan">
-          <a href="./" data-mode="kuliah">Kuliah</a>
-          <a href="../tentamen/" data-mode="anatomi">Anatomi</a>
-          <a href="osce-bls.html" data-mode="osce" aria-current="page">OSCE</a>
-        </nav>
+      <div class="topbar">
+        <div class="brand">
+          <p class="brand-name">Catatan Anggota Gelap Asisten</p>
+          <p class="brand-tags">Mahasiswa · Dokter · Anatomi</p>
+        </div>
+      <button type="button" id="theme" class="theme" aria-pressed="false" aria-label="Mode gelap">
+        <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+        <span class="theme-label">Gelap</span>
+      </button>
       </div>
+      <nav class="modes" aria-label="Jenis catatan">
+        <a href="./" data-mode="kuliah">Kuliah</a>
+        <a href="../tentamen/" data-mode="anatomi">Anatomi</a>
+        <a href="osce-bls.html" data-mode="osce" aria-current="page">OSCE</a>
+      </nav>
       <nav class="subnav" aria-label="Stasiun OSCE"><a href="osce-bls.html">BLS</a><a href="osce-ekg.html" aria-current="page">EKG</a></nav>
       <p class="kicker">OSCE · Stasiun EKG</p>
       <h1>Elektrokardiogram (EKG)</h1>
       <p class="lede">Alur perekaman EKG 12 sadapan untuk OSCE: anamnesis singkat, persiapan, penempatan elektroda, pengaturan mesin, sampai membaca irama dan laju jantung.</p>
-      <p class="caveat"><strong>Bukan materi resmi.</strong> Dirangkum dari transkrip rekaman sesi latihan asisten. Banyak bagian terdengar putus-putus. Bagian yang saya lengkapi dari rujukan standar (bukan dari rekaman) diberi tanda “standar”. Waktu (mis. <span class="mono">00:05</span>) = awal blok rekaman. Untuk penilaian, ikuti checklist fakultas.</p>
+      <details class="caveat">
+        <summary><strong>Bukan materi resmi</strong><span>Baca dulu</span></summary>
+        <p>Dirangkum dari transkrip rekaman sesi latihan asisten. Banyak bagian terdengar putus-putus. Bagian yang saya lengkapi dari rujukan standar (bukan dari rekaman) diberi tanda “standar”. Waktu (mis. <span class="mono">00:05</span>) = awal blok rekaman. Untuk penilaian, ikuti checklist fakultas.</p>
+      </details>
     </div>
   </header>
 
-  <nav class="toc" aria-label="Daftar isi">
-    <div class="wrap toc-inner">
-      <a href="#alur">Alur</a><a href="#teknik">Teknik</a><a href="#tips">Tips asisten</a><a href="#cek">Perlu dicek</a>
-    </div>
-  </nav>
+  <div class="wrap shell" id="shell">
+    <nav class="toc" aria-label="Bagian catatan">
+      <a href="#alur">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>
+        <span class="long">Alur langkah</span><span class="short">Alur</span><span class="n" data-count="alur"></span>
+      </a>
+      <a href="#teknik">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
+        <span class="long">Teknik</span><span class="short">Teknik</span><span class="n" data-count="teknik"></span>
+      </a>
+      <a href="#tips">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="long">Tips asisten</span><span class="short">Tips</span><span class="n" data-count="tips"></span>
+      </a>
+      <a href="#cek">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        <span class="long">Perlu dicek</span><span class="short">Cek</span><span class="n" data-count="cek"></span>
+      </a>
+    </nav>
 
-  <main class="wrap">
-    <section class="sec" id="alur">
-      <div class="sec-head"><span class="num">1</span><div><h2>Alur langkah</h2>
-        <p class="sec-lede">Urutan yang diajarkan asisten. Centang saat latihan; centang tersimpan hanya di peramban ini.</p></div></div>
-      <div class="progress"><div class="bar"><span id="bar-fill"></span></div><p class="small" id="progress-text"></p></div>
-      <ol class="steps">
-        <li class="step"><label><input type="checkbox" data-i="0"><span class="st-n">1</span>
-          <span class="st-b"><b>Masuk, salam, perkenalan</b><span>Pasien (perawat/pasien simulasi) biasanya sudah duduk di bed, bukan di meja konsol.</span><div class="meta"><span class="mono">00:45</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="1"><span class="st-n">2</span>
-          <span class="st-b"><b>Identitas dan keluhan</b><span>Tanya identitas, lalu keluhan. Ada keluhan: anamnesis singkat saja. Tidak ada: langsung informed consent. Anamnesis gaya hidup boleh bila sempat (rokok, kontrol rutin).</span><div class="meta"><span class="mono">00:45</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="2"><span class="st-n">3</span>
-          <span class="st-b"><b>Informed consent</b><span>Jelaskan prosedur (merekam jantung), tujuan (mengetahui irama jantung), risiko (tidak nyaman), dan tanyakan kesediaan.</span><div class="meta"><span class="mono">00:45</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="3"><span class="st-n">4</span>
-          <span class="st-b"><b>Persiapan pasien</b><span>Buka pakaian bagian atas, lepas aksesori logam (jam, kalung, gelang), dan kaos kaki. Pasien berbaring di bed.</span><div class="meta"><span class="mono">00:45</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="4"><span class="st-n">5</span>
-          <span class="st-b"><b>Persiapan alat tahap 1</b><span>Pastikan kabel mesin tercolok ke listrik, kertas sudah terpasang di tabung, dan cek pengaturan (kartu “Mesin”). Bersihkan elektroda; di OSCE cukup satu dan sisanya dinarasikan.</span><div class="meta"><span class="mono">00:45</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="5"><span class="st-n">6</span>
-          <span class="st-b"><b>Tentukan titik pemasangan</b><span>Lihat kartu “Titik elektroda”.</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="6"><span class="st-n">7</span>
-          <span class="st-b"><b>Bersihkan kulit, beri gel</b><span>Bersihkan titik dengan alkohol swab, lalu oleskan gel di titik itu (membantu mengingat titiknya).</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="7"><span class="st-n">8</span>
-          <span class="st-b"><b>Pasang elektroda dada dan ekstremitas</b><span>Cek status pemasangan di layar mesin (gambar orang: hijau tepat, kuning sedikit bergeser, merah salah).</span><div class="meta"><span class="mono">01:05</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="8"><span class="st-n">9</span>
-          <span class="st-b"><b>Pesan ke pasien</b><span>“Bapak jangan berbicara dan jangan bergerak selama rekaman.”</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="9"><span class="st-n">10</span>
-          <span class="st-b"><b>Pastikan 4 pengaturan lalu tekan Start</b><span>12 sadapan, gain 1×, kecepatan 25 mm/detik, mode auto.</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="10"><span class="st-n">11</span>
-          <span class="st-b"><b>Sobek hasil dan tulis identitas</b><span>Nama pasien, tanggal dan waktu pemeriksaan, usia, dan nomor rekam medis. Nomor rekam medis biasanya tidak ada di OSCE; cukup narasikan menulisnya.</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="11"><span class="st-n">12</span>
-          <span class="st-b"><b>Interpretasi di tampilan penguji</b><span>Yang kamu baca biasanya kertas atau laptop penguji, bukan rekamanmu. Identifikasi irama dan laju jantung.</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
-        <li class="step"><label><input type="checkbox" data-i="12"><span class="st-n">13</span>
-          <span class="st-b"><b>Sampaikan hasil dan edukasi singkat</b><span>Beritahu pasien hasilnya (mis. normal, tidak ada gangguan kelistrikan, denyut berapa). Edukasi singkat dan kaitkan dengan hasil anamnesis.</span><div class="meta"><span class="mono">00:55</span></div></span></label></li>
-      </ol>
-    </section>
+    <main>
+      <section class="sec" id="alur">
+        <div class="sec-head"><h2>Alur langkah</h2>
+          <p class="sec-lede">Urutan yang diajarkan asisten. Centang saat latihan; centang tersimpan hanya di peramban ini.</p></div>
+        <div class="progress"><div class="bar"><span id="bar-fill"></span></div><p id="progress-text"></p></div>
+        <ol class="steps">
+          <li class="step"><label><input type="checkbox" data-i="0"><span class="st-n">1</span>
+            <span class="st-b"><b>Masuk, salam, perkenalan</b><span>Pasien (perawat/pasien simulasi) biasanya sudah duduk di bed, bukan di meja konsol.</span><div class="meta"><span class="mono">00:45</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="1"><span class="st-n">2</span>
+            <span class="st-b"><b>Identitas dan keluhan</b><span>Tanya identitas, lalu keluhan. Ada keluhan: anamnesis singkat saja. Tidak ada: langsung informed consent. Anamnesis gaya hidup boleh bila sempat (rokok, kontrol rutin).</span><div class="meta"><span class="mono">00:45</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="2"><span class="st-n">3</span>
+            <span class="st-b"><b>Informed consent</b><span>Jelaskan prosedur (merekam jantung), tujuan (mengetahui irama jantung), risiko (tidak nyaman), dan tanyakan kesediaan.</span><div class="meta"><span class="mono">00:45</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="3"><span class="st-n">4</span>
+            <span class="st-b"><b>Persiapan pasien</b><span>Buka pakaian bagian atas, lepas aksesori logam (jam, kalung, gelang), dan kaos kaki. Pasien berbaring di bed.</span><div class="meta"><span class="mono">00:45</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="4"><span class="st-n">5</span>
+            <span class="st-b"><b>Persiapan alat tahap 1</b><span>Pastikan kabel mesin tercolok ke listrik, kertas sudah terpasang di tabung, dan cek pengaturan (kartu “Mesin”). Bersihkan elektroda; di OSCE cukup satu dan sisanya dinarasikan.</span><div class="meta"><span class="mono">00:45</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="5"><span class="st-n">6</span>
+            <span class="st-b"><b>Tentukan titik pemasangan</b><span>Lihat kartu “Titik elektroda”.</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="6"><span class="st-n">7</span>
+            <span class="st-b"><b>Bersihkan kulit, beri gel</b><span>Bersihkan titik dengan alkohol swab, lalu oleskan gel di titik itu (membantu mengingat titiknya).</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="7"><span class="st-n">8</span>
+            <span class="st-b"><b>Pasang elektroda dada dan ekstremitas</b><span>Cek status pemasangan di layar mesin (gambar orang: hijau tepat, kuning sedikit bergeser, merah salah).</span><div class="meta"><span class="mono">01:05</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="8"><span class="st-n">9</span>
+            <span class="st-b"><b>Pesan ke pasien</b><span>“Bapak jangan berbicara dan jangan bergerak selama rekaman.”</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="9"><span class="st-n">10</span>
+            <span class="st-b"><b>Pastikan 4 pengaturan lalu tekan Start</b><span>12 sadapan, gain 1×, kecepatan 25 mm/detik, mode auto.</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="10"><span class="st-n">11</span>
+            <span class="st-b"><b>Sobek hasil dan tulis identitas</b><span>Nama pasien, tanggal dan waktu pemeriksaan, usia, dan nomor rekam medis. Nomor rekam medis biasanya tidak ada di OSCE; cukup narasikan menulisnya.</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="11"><span class="st-n">12</span>
+            <span class="st-b"><b>Interpretasi di tampilan penguji</b><span>Yang kamu baca biasanya kertas atau laptop penguji, bukan rekamanmu. Identifikasi irama dan laju jantung.</span><div class="meta"><span class="mono">00:50</span></div></span></label></li>
+          <li class="step"><label><input type="checkbox" data-i="12"><span class="st-n">13</span>
+            <span class="st-b"><b>Sampaikan hasil dan edukasi singkat</b><span>Beritahu pasien hasilnya (mis. normal, tidak ada gangguan kelistrikan, denyut berapa). Edukasi singkat dan kaitkan dengan hasil anamnesis.</span><div class="meta"><span class="mono">00:55</span></div></span></label></li>
+        </ol>
+      </section>
 
-    <section class="sec" id="teknik">
-      <div class="sec-head"><span class="num">2</span><div><h2>Teknik</h2>
-        <p class="sec-lede">Rincian tiap bagian.</p></div></div>
-      <div class="clinic">
-        <article class="clin"><h3>Titik elektroda dada</h3><ul class="pts"><li>V1: sela iga 4 parasternal kanan. Cari angulus sterni (setara sela iga 2), geser sedikit ke lateral kanan, lalu turun dua sela iga. Cara cepat dari asisten: sela iga 4 satu garis dengan papila mamae.</li><li>V2: sela iga 4 parasternal kiri (standar).</li><li>V4: sela iga 5 garis midklavikula kiri (standar). V3 di antara V2 dan V4.</li><li>V5 dan V6: sejajar V4, masing-masing di garis aksila anterior dan garis midaksilaris (standar).</li><li>Dari rekaman: urutan pemasangan boleh bebas, tapi V4 dicari dulu karena V3 berada di antaranya.</li></ul><div class="meta"><span class="mono">00:50</span></div></article>
-        <article class="clin"><h3>Elektroda ekstremitas</h3><ul class="pts"><li>Pasang di bagian distal lengan dan tungkai, hindari tonjolan tulang dan area berambut (rambut mengganggu sinyal).</li><li>Urutan warna (searah jarum jam dari kanan): merah, kuning, hijau, hitam. Tangan kanan merah, tangan kiri kuning, kaki kiri hijau, kaki kanan hitam (standar).</li><li>Warna dan label kabel bisa berbeda antar alat, jadi hafalkan urutan dan baca juga tulisan di kabel.</li><li>Klip kecil umumnya untuk tangan, klip besar untuk kaki.</li></ul><div class="meta"><span class="mono">01:10</span></div></article>
-        <article class="clin"><h3>Gel</h3><ul class="pts"><li>Pilih gel berbentuk jelly; gel yang terlalu kental justru mengganggu sinyal listrik.</li><li>Oleskan tipis dan ratakan; gel hanya boleh mengenai area kontak elektroda. Jangan menumpuk atau masuk ke bawah elektroda.</li></ul><div class="meta"><span class="mono">01:02</span></div></article>
-        <article class="clin"><h3>Pengaturan mesin</h3><ul class="pts"><li>Pastikan 4 hal: 12 lead, gain 1×, kecepatan 25 mm/detik, mode auto.</li><li>Mode manual tidak berhenti sendiri dan terus mencetak sampai dihentikan.</li><li>Layar sentuh: pilih status EKG untuk melihat gambar orang. Hijau berarti tepat, kuning bergeser sedikit, merah salah. Status baru muncul bila semua elektroda terpasang; bila error, lepas dan pasang ulang.</li><li>Mesin di OSCE disetel agar tidak mencetak interpretasi otomatis.</li></ul><div class="meta"><span class="mono">00:55</span></div></article>
-        <article class="clin"><h3>Membaca irama</h3><ul class="pts"><li>Normal adalah irama sinus, berasal dari nodus SA. Cirinya gelombang P selalu diikuti kompleks QRS dengan rasio 1:1.</li><li>Gelombang P positif di lead I, II, aVF dan negatif di aVR (lihat Perlu dicek).</li><li>Aksis dan variasi lain tidak dituntut di OSCE tahap ini menurut asisten; nanti di OSCE klinis.</li></ul><div class="meta"><span class="mono">00:50</span></div></article>
-        <article class="clin"><h3>Menghitung laju jantung</h3><ul class="pts"><li>Irama reguler: 300 ÷ jumlah kotak besar antar R–R, atau 1500 ÷ jumlah kotak kecil antar R–R. Rumus kotak kecil lebih akurat.</li><li>Contoh (dari saya): R–R 4 kotak besar = 75/menit; R–R 18 kotak kecil = 1500/18 ≈ 83/menit.</li><li>Irama ireguler: hitung jumlah R dalam 6 detik, kalikan 10. Di OSCE jarang keluar karena yang ditampilkan hanya potongan pendek.</li><li>Bila mesin sudah menampilkan angka laju, penguji bisa meminta pakai angka itu; tetap sebutkan rumusnya karena itu yang ingin diketahui.</li></ul><div class="meta"><span class="mono">00:50</span></div></article>
-      </div>
-    </section>
+      <section class="sec" id="teknik" hidden>
+        <div class="sec-head"><h2>Teknik</h2>
+          <p class="sec-lede">Rincian tiap bagian.</p></div>
+        <div class="clinic">
+          <article class="clin"><h3>Titik elektroda dada</h3><ul class="pts"><li>V1: sela iga 4 parasternal kanan. Cari angulus sterni (setara sela iga 2), geser sedikit ke lateral kanan, lalu turun dua sela iga. Cara cepat dari asisten: sela iga 4 satu garis dengan papila mamae.</li><li>V2: sela iga 4 parasternal kiri (standar).</li><li>V4: sela iga 5 garis midklavikula kiri (standar). V3 di antara V2 dan V4.</li><li>V5 dan V6: sejajar V4, masing-masing di garis aksila anterior dan garis midaksilaris (standar).</li><li>Dari rekaman: urutan pemasangan boleh bebas, tapi V4 dicari dulu karena V3 berada di antaranya.</li></ul><div class="meta"><span class="mono">00:50</span></div></article>
+          <article class="clin"><h3>Elektroda ekstremitas</h3><ul class="pts"><li>Pasang di bagian distal lengan dan tungkai, hindari tonjolan tulang dan area berambut (rambut mengganggu sinyal).</li><li>Urutan warna (searah jarum jam dari kanan): merah, kuning, hijau, hitam. Tangan kanan merah, tangan kiri kuning, kaki kiri hijau, kaki kanan hitam (standar).</li><li>Warna dan label kabel bisa berbeda antar alat, jadi hafalkan urutan dan baca juga tulisan di kabel.</li><li>Klip kecil umumnya untuk tangan, klip besar untuk kaki.</li></ul><div class="meta"><span class="mono">01:10</span></div></article>
+          <article class="clin"><h3>Gel</h3><ul class="pts"><li>Pilih gel berbentuk jelly; gel yang terlalu kental justru mengganggu sinyal listrik.</li><li>Oleskan tipis dan ratakan; gel hanya boleh mengenai area kontak elektroda. Jangan menumpuk atau masuk ke bawah elektroda.</li></ul><div class="meta"><span class="mono">01:02</span></div></article>
+          <article class="clin"><h3>Pengaturan mesin</h3><ul class="pts"><li>Pastikan 4 hal: 12 lead, gain 1×, kecepatan 25 mm/detik, mode auto.</li><li>Mode manual tidak berhenti sendiri dan terus mencetak sampai dihentikan.</li><li>Layar sentuh: pilih status EKG untuk melihat gambar orang. Hijau berarti tepat, kuning bergeser sedikit, merah salah. Status baru muncul bila semua elektroda terpasang; bila error, lepas dan pasang ulang.</li><li>Mesin di OSCE disetel agar tidak mencetak interpretasi otomatis.</li></ul><div class="meta"><span class="mono">00:55</span></div></article>
+          <article class="clin"><h3>Membaca irama</h3><ul class="pts"><li>Normal adalah irama sinus, berasal dari nodus SA. Cirinya gelombang P selalu diikuti kompleks QRS dengan rasio 1:1.</li><li>Gelombang P positif di lead I, II, aVF dan negatif di aVR (lihat Perlu dicek).</li><li>Aksis dan variasi lain tidak dituntut di OSCE tahap ini menurut asisten; nanti di OSCE klinis.</li></ul><div class="meta"><span class="mono">00:50</span></div></article>
+          <article class="clin"><h3>Menghitung laju jantung</h3><ul class="pts"><li>Irama reguler: 300 ÷ jumlah kotak besar antar R–R, atau 1500 ÷ jumlah kotak kecil antar R–R. Rumus kotak kecil lebih akurat.</li><li>Contoh (dari saya): R–R 4 kotak besar = 75/menit; R–R 18 kotak kecil = 1500/18 ≈ 83/menit.</li><li>Irama ireguler: hitung jumlah R dalam 6 detik, kalikan 10. Di OSCE jarang keluar karena yang ditampilkan hanya potongan pendek.</li><li>Bila mesin sudah menampilkan angka laju, penguji bisa meminta pakai angka itu; tetap sebutkan rumusnya karena itu yang ingin diketahui.</li></ul><div class="meta"><span class="mono">00:50</span></div></article>
+        </div>
+      </section>
 
-    <section class="sec" id="tips">
-      <div class="sec-head"><span class="num">3</span><div><h2>Tips dari asisten</h2>
-        <p class="sec-lede">Dari rekaman; bukan bagian checklist resmi.</p></div></div>
-      <div class="clinic">
-        <article class="clin"><h3>Hafalkan 4 pengaturan</h3><p>12 lead, gain 1×, 25 mm/detik, mode auto. Penguji suka menanyakannya.</p><div class="meta"><span class="mono">01:35</span></div></article>
-        <article class="clin"><h3>Elektroda salah = rekaman salah</h3><p>Salah penempatan elektroda membuat hasil salah dan nilai turun. Cek status hijau sebelum Start.</p><div class="meta"><span class="mono">01:40</span></div></article>
-        <article class="clin"><h3>Jangan bicara saat rekaman</h3><p>Pasien juga diminta diam. Rekam baru dimulai bila sinyal sudah stabil.</p><div class="meta"><span class="mono">00:50</span></div></article>
-        <article class="clin"><h3>Irama di OSCE selalu sinus reguler</h3><p>Asisten menyebut hasil yang ditampilkan pasti normal. Yang dinilai kamu tahu caranya, bukan menemukan kelainan.</p><div class="meta"><span class="mono">00:50</span></div></article>
-        <article class="clin"><h3>Waktu terbatas</h3><p>Sepuluh menit tidak cukup untuk EKG dan anamnesis lengkap. Bila ada keluhan, prioritaskan riwayat gaya hidup (merokok, kontrol rutin).</p><div class="meta"><span class="mono">00:55</span></div></article>
-        <article class="clin"><h3>Pertanyaan tambahan penguji</h3><p>Pertanyaan seperti arti defleksi biasanya di luar checklist; penguji hanya ingin tahu kamu paham. Tanya balik bila perlu.</p><div class="meta"><span class="mono">01:37</span></div></article>
-        <article class="clin"><h3>Mesin dengan interpretasi otomatis</h3><p>Di OSCE biasanya dimatikan. Tetap tunjukkan kamu tahu cara menghitung laju sendiri.</p><div class="meta"><span class="mono">01:25</span></div></article>
-        <article class="clin"><h3>Pakai alat bersama</h3><p>Alat latihan bisa dipinjam lewat prosedur resmi; jangan lupa tanya aturannya.</p><div class="meta"><span class="mono">00:45</span></div></article>
-      </div>
-    </section>
+      <section class="sec" id="tips" hidden>
+        <div class="sec-head"><h2>Tips dari asisten</h2>
+          <p class="sec-lede">Dari rekaman; bukan bagian checklist resmi.</p></div>
+        <div class="clinic">
+          <article class="clin"><h3>Hafalkan 4 pengaturan</h3><p>12 lead, gain 1×, 25 mm/detik, mode auto. Penguji suka menanyakannya.</p><div class="meta"><span class="mono">01:35</span></div></article>
+          <article class="clin"><h3>Elektroda salah = rekaman salah</h3><p>Salah penempatan elektroda membuat hasil salah dan nilai turun. Cek status hijau sebelum Start.</p><div class="meta"><span class="mono">01:40</span></div></article>
+          <article class="clin"><h3>Jangan bicara saat rekaman</h3><p>Pasien juga diminta diam. Rekam baru dimulai bila sinyal sudah stabil.</p><div class="meta"><span class="mono">00:50</span></div></article>
+          <article class="clin"><h3>Irama di OSCE selalu sinus reguler</h3><p>Asisten menyebut hasil yang ditampilkan pasti normal. Yang dinilai kamu tahu caranya, bukan menemukan kelainan.</p><div class="meta"><span class="mono">00:50</span></div></article>
+          <article class="clin"><h3>Waktu terbatas</h3><p>Sepuluh menit tidak cukup untuk EKG dan anamnesis lengkap. Bila ada keluhan, prioritaskan riwayat gaya hidup (merokok, kontrol rutin).</p><div class="meta"><span class="mono">00:55</span></div></article>
+          <article class="clin"><h3>Pertanyaan tambahan penguji</h3><p>Pertanyaan seperti arti defleksi biasanya di luar checklist; penguji hanya ingin tahu kamu paham. Tanya balik bila perlu.</p><div class="meta"><span class="mono">01:37</span></div></article>
+          <article class="clin"><h3>Mesin dengan interpretasi otomatis</h3><p>Di OSCE biasanya dimatikan. Tetap tunjukkan kamu tahu cara menghitung laju sendiri.</p><div class="meta"><span class="mono">01:25</span></div></article>
+          <article class="clin"><h3>Pakai alat bersama</h3><p>Alat latihan bisa dipinjam lewat prosedur resmi; jangan lupa tanya aturannya.</p><div class="meta"><span class="mono">00:45</span></div></article>
+        </div>
+      </section>
 
-    <section class="sec" id="cek">
-      <div class="sec-head"><span class="num">4</span><div><h2>Perlu dicek</h2>
-        <p class="sec-lede">Ucapan di rekaman yang berbeda dari panduan, atau kemungkinan salah dengar.</p></div></div>
-      <div class="checks">
-        <article class="chk"><h3>P negatif di aVL</h3>
-          <div class="vs"><div><b>Di rekaman</b>Gelombang P negatif di lead aVL.</div><div class="ppt"><b>Rujukan</b>Gelombang P sinus normal negatif di aVR (positif di I, II, aVF). aVL tidak harus negatif.</div></div>
-          <p class="advice">Hafalkan aVR.</p><div class="meta"><span class="mono">00:50</span></div></article>
-        <article class="chk"><h3>Penempatan V3–V6</h3>
-          <div class="vs"><div><b>Di rekaman</b>Bagian rekaman tentang V3 dan seterusnya terdengar putus-putus.</div><div class="ppt"><b>Rujukan</b>Saya melengkapi dari penempatan standar (kartu “Titik elektroda dada”).</div></div>
-          <p class="advice">Cocokkan dengan modul skills lab.</p><div class="meta"><span class="mono">01:05</span></div></article>
-        <article class="chk"><h3>Singkatan SC</h3>
-          <div class="vs"><div><b>Di rekaman</b>“SC dua / empat”.</div><div class="ppt"><b>Rujukan</b>Maksudnya spatium intercostale (sela iga) 2 dan 4, bukan istilah lain.</div></div>
-          <p class="advice">Gunakan sebutan ICS atau sela iga.</p><div class="meta"><span class="mono">00:50</span></div></article>
-        <article class="chk"><h3>Warna kabel</h3>
-          <div class="vs"><div><b>Di rekaman</b>Urutan merah, kuning, hijau, hitam.</div><div class="ppt"><b>Rujukan</b>Skema warna berbeda antar produsen (IEC dan AHA), seperti yang asisten sebut.</div></div>
-          <p class="advice">Hafalkan urutan dan baca label kabel.</p><div class="meta"><span class="mono">01:10</span></div></article>
-        <article class="chk"><h3>Rumus laju jantung</h3>
-          <div class="vs"><div><b>Di rekaman</b>300 ÷ kotak besar dan 1500 ÷ kotak kecil.</div><div class="ppt"><b>Rujukan</b>Sesuai rumus umum. Contoh angka dalam rekaman tidak jelas, jadi tidak saya salin.</div></div>
-          <p class="advice">Sudah sesuai.</p><div class="meta"><span class="mono">00:50</span></div></article>
-      </div>
-      <p class="note">Bagian 01:02:30 sampai 01:05:00 (gel, alkohol swab, V3–V4) banyak yang tidak terbaca. Pada 01:32:30–01:33:08 transkrip mengulang satu suku kata sampai ratusan kali dan bagian itu dibuang otomatis, jadi audio di situ hilang. Konteksnya pemasangan elektroda ekstremitas; materi sesudahnya (hasil dan interpretasi) berlanjut normal. Obrolan di luar materi tidak dimasukkan.</p>
-    </section>
+      <section class="sec" id="cek" hidden>
+        <div class="sec-head"><h2>Perlu dicek</h2>
+          <p class="sec-lede">Ucapan di rekaman yang berbeda dari panduan, atau kemungkinan salah dengar.</p></div>
+        <div class="checks">
+          <article class="chk"><h3>P negatif di aVL</h3>
+            <div class="vs"><div><b>Di rekaman</b>Gelombang P negatif di lead aVL.</div><div class="ppt"><b>Rujukan</b>Gelombang P sinus normal negatif di aVR (positif di I, II, aVF). aVL tidak harus negatif.</div></div>
+            <p class="advice">Hafalkan aVR.</p><div class="meta"><span class="mono">00:50</span></div></article>
+          <article class="chk"><h3>Penempatan V3–V6</h3>
+            <div class="vs"><div><b>Di rekaman</b>Bagian rekaman tentang V3 dan seterusnya terdengar putus-putus.</div><div class="ppt"><b>Rujukan</b>Saya melengkapi dari penempatan standar (kartu “Titik elektroda dada”).</div></div>
+            <p class="advice">Cocokkan dengan modul skills lab.</p><div class="meta"><span class="mono">01:05</span></div></article>
+          <article class="chk"><h3>Singkatan SC</h3>
+            <div class="vs"><div><b>Di rekaman</b>“SC dua / empat”.</div><div class="ppt"><b>Rujukan</b>Maksudnya spatium intercostale (sela iga) 2 dan 4, bukan istilah lain.</div></div>
+            <p class="advice">Gunakan sebutan ICS atau sela iga.</p><div class="meta"><span class="mono">00:50</span></div></article>
+          <article class="chk"><h3>Warna kabel</h3>
+            <div class="vs"><div><b>Di rekaman</b>Urutan merah, kuning, hijau, hitam.</div><div class="ppt"><b>Rujukan</b>Skema warna berbeda antar produsen (IEC dan AHA), seperti yang asisten sebut.</div></div>
+            <p class="advice">Hafalkan urutan dan baca label kabel.</p><div class="meta"><span class="mono">01:10</span></div></article>
+          <article class="chk"><h3>Rumus laju jantung</h3>
+            <div class="vs"><div><b>Di rekaman</b>300 ÷ kotak besar dan 1500 ÷ kotak kecil.</div><div class="ppt"><b>Rujukan</b>Sesuai rumus umum. Contoh angka dalam rekaman tidak jelas, jadi tidak saya salin.</div></div>
+            <p class="advice">Sudah sesuai.</p><div class="meta"><span class="mono">00:50</span></div></article>
+        </div>
+        <p class="note">Bagian 01:02:30 sampai 01:05:00 (gel, alkohol swab, V3–V4) banyak yang tidak terbaca. Pada 01:32:30–01:33:08 transkrip mengulang satu suku kata sampai ratusan kali dan bagian itu dibuang otomatis, jadi audio di situ hilang. Konteksnya pemasangan elektroda ekstremitas; materi sesudahnya (hasil dan interpretasi) berlanjut normal. Obrolan di luar materi tidak dimasukkan.</p>
+      </section>
+    </main>
+  </div>
 
-    <footer class="foot">
+  <footer class="foot">
+    <div class="wrap">
       <p>Rujukan: <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support" target="_blank" rel="noopener">AHA 2025 Part 7</a>, <a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines" target="_blank" rel="noopener">ERC 2025 BLS dewasa</a>.</p>
       <p>Ikuti selalu modul dan checklist skills lab fakultas.</p>
-    </footer>
-  </main>
+    </div>
+  </footer>
 
-  <button type="button" class="to-top" id="to-top" aria-label="Kembali ke atas">↑</button>
+  <button type="button" id="to-top" class="to-top" aria-label="Kembali ke atas">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg>
+  </button>
+  <script src="ui.js"></script>
   <script src="osce.js"></script>
 </body>
 </html>

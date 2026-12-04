@@ -2,113 +2,145 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Catatan Kuliah · Anggota Gelap Asisten</title>
   <meta name="description" content="Catatan lecture per nomor: materi slide, tambahan dosen, dan hal yang perlu dicek.">
-  <meta name="theme-color" content="#f5f0e6">
+  <meta name="theme-color" content="#f7f4ee">
+  <script>
+    // Pasang tema sebelum halaman digambar supaya tidak berkedip.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("tentamen-theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%237d2a2a%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Georgia%22 font-size=%2218%22 fill=%22%23f5f0e6%22 text-anchor=%22middle%22%3EL%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="masthead">
     <div class="wrap">
-      <div class="brand">
-        <p class="brand-name">Catatan Anggota Gelap Asisten</p>
-        <p class="brand-tags">Mahasiswa · Dokter · Anatomi</p>
-        <nav class="modes" aria-label="Jenis catatan">
-          <a href="./" data-mode="kuliah" aria-current="page">Kuliah</a>
-          <a href="../tentamen/" data-mode="anatomi">Anatomi</a>
-          <a href="osce-bls.html" data-mode="osce">OSCE</a>
-        </nav>
+      <div class="topbar">
+        <div class="brand">
+          <p class="brand-name">Catatan Anggota Gelap Asisten</p>
+          <p class="brand-tags">Mahasiswa · Dokter · Anatomi</p>
+        </div>
+        <button type="button" id="theme" class="theme" aria-pressed="false" aria-label="Mode gelap">
+          <svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+          <span class="theme-label">Gelap</span>
+        </button>
       </div>
+      <nav class="modes" aria-label="Jenis catatan">
+        <a href="./" data-mode="kuliah" aria-current="page">Kuliah</a>
+        <a href="../tentamen/" data-mode="anatomi">Anatomi</a>
+        <a href="osce-bls.html" data-mode="osce">OSCE</a>
+      </nav>
       <div class="sessions" id="lectures" role="group" aria-label="Pilih lecture"></div>
       <p class="kicker" id="kicker"></p>
       <h1 id="title"></h1>
       <p class="lede" id="lede"></p>
-      <p class="caveat"><strong>Bukan materi resmi.</strong> Dirangkum dari slide lecture dan transkrip otomatis yang banyak bagiannya tidak terbaca. Waktu (mis. <span class="mono">05:00</span>) menunjukkan awal blok rekaman, bukan detik persisnya.</p>
+      <details class="caveat">
+        <summary><strong>Bukan materi resmi</strong><span>Baca dulu</span></summary>
+        <p>Dirangkum dari slide lecture dan transkrip otomatis yang banyak bagiannya tidak terbaca. Waktu (mis. <span class="mono">05:00</span>) menunjukkan awal blok rekaman, bukan detik persisnya.</p>
+      </details>
     </div>
   </header>
 
-  <nav class="toc" aria-label="Daftar isi">
-    <div class="wrap toc-inner">
-      <a href="#materi">Materi</a>
-      <a href="#tambahan">Tambahan dosen</a>
-      <a href="#cek">Perlu dicek</a>
-    </div>
-  </nav>
+  <div class="wrap shell" id="shell">
+    <nav class="toc" aria-label="Bagian catatan">
+      <a href="#materi">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>
+        <span class="long">Materi</span><span class="short">Materi</span><span class="n" data-count="materi"></span>
+      </a>
+      <a href="#tambahan">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="long">Tambahan dosen</span><span class="short">Tambahan</span><span class="n" data-count="tambahan"></span>
+      </a>
+      <a href="#cek">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        <span class="long">Perlu dicek</span><span class="short">Cek</span><span class="n" data-count="cek"></span>
+      </a>
+    </nav>
 
-  <main class="wrap">
-    <noscript><p>Halaman ini memerlukan JavaScript.</p></noscript>
+    <main>
+      <noscript><p>Halaman ini memerlukan JavaScript.</p></noscript>
 
-    <section class="sec" id="materi">
-      <div class="sec-head">
-        <span class="num">1</span>
-        <div>
+      <section class="sec" id="materi">
+        <div class="sec-head">
           <h2>Materi, dibandingkan dengan rekaman</h2>
           <p class="sec-lede">Isi mengikuti slide. Label menunjukkan seberapa jauh tiap poin terdengar di rekaman. Centang yang sudah kamu kuasai.</p>
         </div>
-      </div>
-      <div class="tools">
-        <div class="search">
-          <label class="sr" for="q">Cari materi</label>
-          <input id="q" type="search" placeholder="Cari, mis. HDL, omega, DPPC" autocomplete="off" enterkeyhint="search">
+
+        <div class="tools" role="search">
+          <label class="search">
+            <span class="sr">Cari materi</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="q" type="search" placeholder="Cari, mis. HDL, omega, DPPC" autocomplete="off" enterkeyhint="search">
+          </label>
+          <div class="chips" id="chips" role="group" aria-label="Saring materi">
+            <button type="button" class="chip on" data-f="semua">Semua</button>
+            <button type="button" class="chip" data-f="dibahas"><span class="dot st-terlihat"></span>Dibahas</button>
+            <button type="button" class="chip" data-f="sekilas"><span class="dot st-sulit"></span>Sekilas</button>
+            <button type="button" class="chip" data-f="slide"><span class="dot st-tidak"></span>Hanya di slide</button>
+            <button type="button" class="chip" data-f="sisa">Belum dikuasai</button>
+          </div>
         </div>
-        <div class="chips" id="chips" role="group" aria-label="Saring materi">
-          <button type="button" class="chip on" data-f="semua">Semua</button>
-          <button type="button" class="chip" data-f="dibahas"><span class="dot st-terlihat"></span>Dibahas</button>
-          <button type="button" class="chip" data-f="sekilas"><span class="dot st-sulit"></span>Sekilas</button>
-          <button type="button" class="chip" data-f="slide"><span class="dot st-tidak"></span>Hanya di slide</button>
-          <button type="button" class="chip" data-f="sisa">Belum dikuasai</button>
-        </div>
+
         <div class="progress">
           <div class="bar"><span id="bar-fill"></span></div>
-          <p class="small" id="progress-text"></p>
+          <p id="progress-text"></p>
         </div>
-      </div>
-      <details class="legend">
-        <summary>Arti label</summary>
-        <dl>
-          <div><dt><span class="dot st-terlihat"></span>Dibahas</dt><dd>Jelas dijelaskan di rekaman.</dd></div>
-          <div><dt><span class="dot st-sulit"></span>Sekilas</dt><dd>Hanya disinggung, atau transkripnya rusak.</dd></div>
-          <div><dt><span class="dot st-tidak"></span>Hanya di slide</dt><dd>Tidak ditemukan di transkrip. Belum tentu tidak diucapkan, dan tetap perlu dipelajari.</dd></div>
-        </dl>
-      </details>
-      <div id="groups"></div>
-      <p class="empty" id="empty" hidden>Tidak ada yang cocok.</p>
-    </section>
 
-    <section class="sec" id="tambahan">
-      <div class="sec-head">
-        <span class="num">2</span>
-        <div>
+        <div class="list-actions">
+          <details class="legend">
+            <summary>Arti label</summary>
+            <dl>
+              <div><dt><span class="dot st-terlihat"></span>Dibahas</dt><dd>Jelas dijelaskan di rekaman.</dd></div>
+              <div><dt><span class="dot st-sulit"></span>Sekilas</dt><dd>Hanya disinggung, atau transkripnya rusak.</dd></div>
+              <div><dt><span class="dot st-tidak"></span>Hanya di slide</dt><dd>Tidak ditemukan di transkrip. Belum tentu tidak diucapkan, dan tetap perlu dipelajari.</dd></div>
+            </dl>
+          </details>
+          <button type="button" id="toggle-all" class="text-btn">Buka semua</button>
+        </div>
+
+        <div id="groups"></div>
+        <p class="empty" id="empty" hidden>Tidak ada yang cocok.</p>
+      </section>
+
+      <section class="sec" id="tambahan" hidden>
+        <div class="sec-head">
           <h2>Tambahan dari dosen</h2>
           <p class="sec-lede">Disampaikan di rekaman, tidak tertulis di slide. Tidak ada sinyal ujian yang eksplisit di bagian yang terbaca.</p>
         </div>
-      </div>
-      <div class="clinic" id="extras"></div>
-    </section>
+        <div class="clinic" id="extras"></div>
+      </section>
 
-    <section class="sec" id="cek">
-      <div class="sec-head">
-        <span class="num">3</span>
-        <div>
+      <section class="sec" id="cek" hidden>
+        <div class="sec-head">
           <h2>Perlu dicek</h2>
           <p class="sec-lede">Ucapan di rekaman yang berbeda dari slide atau biokimia standar, serta gambar slide yang meragukan. Perbedaan bisa berasal dari transkripsi otomatis.</p>
         </div>
-      </div>
-      <div class="checks" id="checks"></div>
-      <p class="note" id="unclear"></p>
-    </section>
+        <div class="checks" id="checks"></div>
+        <p class="note" id="unclear"></p>
+      </section>
+    </main>
+  </div>
 
-    <footer class="foot">
+  <footer class="foot">
+    <div class="wrap">
       <p>Rujukan slide: Ferrier, <i>Lippincott Illustrated Reviews: Biochemistry</i> (8th ed., 2021); <i>Harper’s Illustrated Biochemistry</i> (32nd ed., 2023); Koolman &amp; Roehm, <i>Color Atlas of Biochemistry</i> (2nd ed., 2005).</p>
       <p>Centang tersimpan hanya di peramban ini.</p>
-    </footer>
-  </main>
+    </div>
+  </footer>
 
-  <button type="button" class="to-top" id="to-top" aria-label="Kembali ke atas">↑</button>
+  <button type="button" id="to-top" class="to-top" aria-label="Kembali ke atas">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg>
+  </button>
 
   <script src="data/lecture13.js"></script>
   <script src="app.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>

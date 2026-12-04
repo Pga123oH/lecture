@@ -34,13 +34,20 @@ function renderStatic() {
       <div class="meta">${w !== "—" ? `<span class="mono">${esc(w)}</span>` : ""}${link ? `<a href="${esc(link[1])}" target="_blank" rel="noopener">${esc(link[0])}</a>` : ""}</div>
     </article>`).join("");
   $("#unclear").textContent = L.unclear;
+  const counts = { materi: ALL.length, tambahan: L.extras.length, cek: L.checks.length };
+  document.querySelectorAll(".toc [data-count]").forEach(el => { el.textContent = counts[el.dataset.count]; });
 }
 
 /* ---------- materi: filter, search, checklist ---------- */
 let filter = "semua";
 let query = "";
-const isMobile = () => window.matchMedia("(max-width: 600px)").matches;
 let openGroups = new Set();
+
+function updateToggleAll() {
+  const btn = $("#toggle-all");
+  btn.disabled = Boolean(query) || filter !== "semua"; // pencarian dan filter sudah membuka semuanya
+  btn.textContent = openGroups.size === GROUPS.length ? "Tutup semua" : "Buka semua";
+}
 
 function highlight(text) {
   const safe = esc(text);
@@ -67,7 +74,7 @@ function renderGroups() {
     return `
       <div class="group${open ? " open" : ""}" data-g="${g.id}">
         <button type="button" class="group-head" aria-expanded="${open}"${forced ? " disabled" : ""}>
-          <span class="gh-text"><h3>${esc(g.t)}</h3><span class="slides">${esc(g.sl)} &middot; ${rows.length} poin</span></span>
+          <span class="gh-text"><span class="gh-title">${esc(g.t)}</span><span class="slides">${esc(g.sl)} &middot; ${rows.length} poin</span></span>
           <span class="count">${groupDone}/${g.items.length}</span>
           <span class="caret" aria-hidden="true"></span>
         </button>
@@ -90,12 +97,13 @@ function renderGroups() {
       </div>`;
   }).join("");
   $("#empty").hidden = shown > 0;
+  updateToggleAll();
   updateProgress();
 }
 
 function updateProgress() {
   const n = ALL.filter(id => done.has(id)).length;
-  $("#bar-fill").style.width = (n / ALL.length * 100) + "%";
+  $("#bar-fill").style.transform = `scaleX(${n / ALL.length})`;
   $("#progress-text").textContent = `${n}/${ALL.length} dikuasai`;
 }
 
@@ -124,7 +132,8 @@ $("#groups").addEventListener("click", e => {
     const open = g.classList.toggle("open");
     head.setAttribute("aria-expanded", open);
     open ? openGroups.add(g.dataset.g) : openGroups.delete(g.dataset.g);
-    if (!open && head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: "start" });
+    updateToggleAll();
+    if (!open && head.getBoundingClientRect().top < 0) g.scrollIntoView({ block: "start" });
     return;
   }
   const item = e.target.closest(".item");
@@ -142,6 +151,11 @@ $("#chips").addEventListener("click", e => {
   renderGroups();
 });
 
+$("#toggle-all").addEventListener("click", () => {
+  openGroups = new Set(openGroups.size === GROUPS.length ? [] : GROUPS.map(g => g.id));
+  renderGroups();
+});
+
 let t;
 $("#q").addEventListener("input", e => {
   clearTimeout(t);
@@ -154,7 +168,8 @@ function setLecture(id, { scroll } = {}) {
   GROUPS = L.groups;
   ALL = GROUPS.flatMap(g => g.items.map(i => g.id + "|" + i[0]));
   try { done = new Set(JSON.parse(store.get(key()) || "[]")); } catch (e) { done = new Set(); }
-  openGroups = new Set(isMobile() ? [GROUPS[0].id] : GROUPS.map(g => g.id));
+  // Hanya kelompok pertama yang terbuka, jadi semua judul kelompok mudah dijangkau.
+  openGroups = new Set([GROUPS[0].id]);
   filter = "semua";
   query = "";
   $("#q").value = "";
@@ -191,33 +206,6 @@ $("#lectures").addEventListener("click", e => {
   const start = [fromUrl, store.get("lecture-last")].find(id => id && LECTURES.some(l => l.id === id));
   setLecture(start || LECTURES[0].id);
 }
-
-/* ---------- active section in nav ---------- */
-const nav = $(".toc-inner");
-const links = [...document.querySelectorAll(".toc a")];
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-    const a = links.find(a => a.classList.contains("active"));
-    // Scroll only the nav strip sideways; never move the page itself.
-    if (a) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
-  });
-}, { rootMargin: "-45% 0px -50% 0px" });
-document.querySelectorAll("main .sec").forEach(s => obs.observe(s));
-
-/* ---------- back to top ---------- */
-const topBtn = $("#to-top");
-let ticking = false;
-window.addEventListener("scroll", () => {
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => {
-    topBtn.classList.toggle("show", window.scrollY > 900);
-    ticking = false;
-  });
-}, { passive: true });
-topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
 // Enter on the search box closes the phone keyboard so results are visible.
 $("#q").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
